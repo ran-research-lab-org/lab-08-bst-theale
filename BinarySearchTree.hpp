@@ -5,6 +5,8 @@
 #include <iostream>
 #include <sstream>
 #include <stdexcept>
+#include <queue>
+#include <string>
 using namespace std;
 
 template <typename T> string toStr(const T &value) {
@@ -112,8 +114,37 @@ public:
   void remove(const Comparable &x) { remove(x, root); }
 
   string BFT() const {
-    string st;
-    return st;
+    if (root == nullptr){
+      return "[]"; // empty tree
+    }
+
+    queue<const BinaryNode*> Q;
+    ostringstream st;
+    Q.push(root);
+    cout << "[";
+    
+    while (!Q.empty()){
+      size_t levelCount = Q.size(); //number of nodes in this level
+      cout << "[";
+
+      for(size_t i = 0; i < levelCount; i++) {
+        const BinaryNode* curr = Q.front();
+        Q.pop();
+
+        cout << curr->element;
+        if (i + 1 < levelCount) cout << ",";
+
+        if (curr->left) Q.push(curr->left);
+        if (curr->right) Q.push(curr->right);
+      }
+
+      cout << "]";
+      if (!Q.empty()) cout << ",";
+
+    }
+
+    cout << "]";
+    return st.str();
   }
 
 private:
